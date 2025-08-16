@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Villa Bonita — Hotel Boutique</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Favicon SVG embebido -->
+<link rel="icon" href="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 120 120'>
+  <defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23FFF3C6'/><stop offset='1' stop-color='%23D4AF37'/></linearGradient></defs>
+  <rect width='120' height='120' rx='18' fill='url(%23g)'/>
+  <text x='50%' y='55%' font-family='Playfair Display, serif' font-size='44' text-anchor='middle' fill='%23070F16' font-weight='700'>VB</text>
+</svg>" />
+
+<style>
+/* =========================================================
+   STYLE: Variables, reset, header, grids, modals, IA, carrito
+   Comentarios en cada bloque para que sea comprensible.
+   ========================================================= */
+
+/* Variables globales */
+:root{
+  --gold:#D4AF37;
+  --gold-dark:#B8860B;
+  --deep-blue:#021028;
+  --muted:#6B7280;
+  --bg-gradient: linear-gradient(180deg,#f7fafc,#eef2f7);
+  --card-radius:14px;
+  --shadow-soft: 0 10px 30px rgba(2,12,30,0.08);
+  --shadow-strong: 0 26px 80px rgba(2,12,30,0.14);
+  --glass: rgba(255,255,255,0.06);
+  --t-fast:.18s; --t-med:.35s; --t-slow:.7s;
+  --max-width:1200px;
+}
+
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  background:var(--bg-gradient); color:#07101a;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+/* ==========================
+   HEADER / NAV
+   - Barra fija, búsqueda expandible, carrito
+   ========================== */
+header{position:fixed;inset-inline:0;top:0;z-index:1200;background:linear-gradient(180deg,var(--deep-blue),#02345a);color:#fff;padding:12px 0;box-shadow:var(--shadow-strong);backdrop-filter: blur(6px);transition:all var(--t-fast)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,0.12)}
+.brand h1{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:2px}
+.brand small{font-size:.75rem;opacity:.9}
+
+/* Nav links */
+nav.primary{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav-link{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;transition:all var(--t-fast);position:relative;font-size:.95rem}
+.nav-link:hover{transform:translateY(-3px);background:rgba(255,255,255,0.06)}
+.nav-link.active{background:linear-gradient(90deg,var(--gold),#fff6d8);color:#07101a;box-shadow:0 8px 30px rgba(8,10,14,0.12)}
+
+/* ==========================
+   BUSCADOR (mejorado)
+   - Expande al click, muestra sugerencias + vista previa
+   ========================== */
+.search {display:flex;align-items:center;gap:10px;background:var(--glass);padding:10px;border-radius:999px;border:1px solid rgba(255,255,255,0.06);width:72px;transition:width var(--t-med),box-shadow var(--t-med);position:relative;color:#fff;font-weight:700}
+.search.expanded{width:760px;box-shadow:0 20px 60px rgba(2,12,30,0.2)}
+.search .icon{font-size:18px;color:var(--gold)}
+.search input{border:0;outline:0;background:transparent;color:#fff;font-weight:700;width:100%;padding:6px 0;font-size:0.98rem}
+
+/* Suggestion card */
+.suggestions{position:absolute;left:0;right:0;top:66px;margin:auto;max-width:820px;display:none;z-index:1250}
+.suggestions.open{display:block}
+.suggest-card{background:#fff;border-radius:12px;box-shadow:var(--shadow-strong);overflow:hidden}
+.s-grid{display:grid;grid-template-columns:260px 1fr;min-height:170px}
+.s-list{padding:10px;max-height:320px;overflow:auto}
+.s-item{display:flex;gap:10px;padding:10px;border-bottom:1px solid #f1f1f1;align-items:center;cursor:pointer}
+.s-item:hover{background:linear-gradient(90deg, rgba(212,175,55,0.04), rgba(0,33,71,0.02))}
+.s-thumb{width:92px;height:68px;border-radius:8px;overflow:hidden;background:#eee}
+.s-thumb img{width:100%;height:100%;object-fit:cover}
+.s-preview{padding:12px;color:var(--muted)}
+
+/* ==========================
+   HERO (más compacto y dinámico)
+   ========================== */
+main{padding-top:110px;padding-bottom:80px}
+.hero-banner{height:220px;border-radius:14px;overflow:hidden;position:relative;box-shadow:var(--shadow-strong);margin-bottom:18px}
+.hero-banner img{width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(.92);transition:transform .9s ease}
+.hero-banner:hover img{transform:scale(1.03)}
+.hero-overlay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;padding:22px}
+.hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:12px;padding:14px 16px;max-width:640px;color:#fff;backdrop-filter: blur(6px);box-shadow:0 8px 30px rgba(2,12,30,0.22)}
+.hero-card h2{font-size:1.9rem;margin-bottom:6px}
+.hero-card p{max-width:620px;font-size:0.98rem}
+
+/* ==========================
+   CARDS / GRID
+   ========================== */
+.section{padding:28px 0}
+.section-title{font-family:'Playfair Display',serif;color:var(--deep-blue);font-size:1.7rem;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-soft);transition:transform var(--t-fast);cursor:pointer;display:flex;flex-direction:column}
+.card .media{height:180px;position:relative;overflow:hidden;background:#f2f4f7}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-med)}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-strong)}
+.card:hover .media img{transform:scale(1.05)}
+.card .info{padding:12px}
+.price-badge{position:absolute;right:10px;top:10px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));padding:7px 10px;border-radius:9px;font-weight:900;color:#07101a}
+
+/* ==========================
+   MODALES UNIFORMES
+   - ficha modal: imágenes en grande (contain), thumbs, specs detalladas
+   ========================== */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,30,0.55);z-index:1600;padding:18px}
+.modal.open{display:flex}
+.modal-card{width:100%;max-width:1100px;border-radius:12px;background:#fff;display:grid;grid-template-columns:1fr 420px;overflow:hidden;box-shadow:var(--shadow-strong)}
+.modal-left{background:#000;display:flex;align-items:center;justify-content:center}
+.modal-left img{width:100%;height:100%;object-fit:contain;background:#000;padding:12px}
+.modal-right{padding:18px}
+.modal-thumbs{display:flex;gap:10px;margin-top:10px;overflow:auto}
+.modal-thumb{width:80px;height:60px;border-radius:8px;overflow:hidden;cursor:pointer}
+.modal-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Spec table estilo Amazon-ish */
+.specs-table{margin-top:12px;border-top:1px solid #f2f2f2;padding-top:12px}
+.specs-table dl{display:grid;grid-template-columns:140px 1fr;gap:6px;align-items:start}
+.specs-table dt{font-weight:700}
+.reviews{margin-top:12px}
+.stars{color:#ffb400;font-weight:900}
+
+/* ==========================
+   CARRITO + animación "fly to cart"
+   ========================== */
+.cart-wrap{display:flex;align-items:center;gap:10px;position:relative}
+.cart-btn{background:transparent;border:0;color:#fff;cursor:pointer;position:relative;padding:6px 8px;border-radius:10px;font-size:20px}
+.cart-count{position:absolute;top:-8px;right:-8px;background:#ff3b30;color:#fff;font-weight:800;border-radius:999px;padding:5px 8px;font-size:12px;box-shadow:var(--shadow-soft)}
+.cart-modal{position:fixed;right:18px;top:78px;width:460px;background:#fff;border-radius:12px;box-shadow:var(--shadow-strong);z-index:1701;display:none;padding:12px;max-height:78vh;overflow:auto}
+.cart-modal.open{display:block}
+.cart-item{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid #f2f2f2}
+.cart-item img{width:78px;height:58px;object-fit:cover;border-radius:8px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:8px;margin-top:8px}
+
+/* Purchase modal (pago simulado) */
+.purchase-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,30,0.6);z-index:1700;padding:18px}
+.purchase-modal.open{display:flex}
+.purchase-card{width:100%;max-width:640px;background:#fff;border-radius:12px;padding:18px;box-shadow:var(--shadow-strong)}
+.input{width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin-top:8px}
+
+/* Mensajería unificada (reemplaza alert()) */
+.vb-msg{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:99999;background:#fff;border-radius:12px;box-shadow:var(--shadow-strong);max-width:540px;width:92%;padding:18px;display:none}
+.vb-msg.open{display:block}
+.vb-msg h3{margin-bottom:8px}
+.vb-msg p{color:var(--muted);line-height:1.5}
+
+/* IA panel */
+.ia-launch{position:fixed;right:18px;bottom:18px;z-index:1800;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold),var(--gold-dark));padding:10px 12px;border-radius:12px;box-shadow:0 20px 60px rgba(2,12,30,0.2);cursor:pointer}
+.ia-launch img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.ia-panel{position:fixed;right:18px;bottom:86px;width:460px;background:linear-gradient(180deg,#07101a,#0b1530);color:#fff;border-radius:12px;padding:12px;z-index:1800;box-shadow:0 40px 90px rgba(2,12,30,0.32);display:none}
+.ia-panel.open{display:block}
+.chat-area{max-height:340px;overflow:auto;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+.chat-bubble{padding:10px 12px;border-radius:12px;margin:10px 0;max-width:86%;line-height:1.4}
+.chat-user{margin-left:auto;background:linear-gradient(90deg,var(--gold),#fff4c9);color:#07101a}
+.chat-bot{background:rgba(255,255,255,0.04);color:#fff}
+.typing{display:inline-block;height:18px}
+.typing span{display:inline-block;width:6px;height:6px;background:#fff;border-radius:50%;margin:0 3px;opacity:.2;animation:blink 1s infinite}
+@keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+
+/* Footer */
+footer{background:linear-gradient(180deg,#07101a,#020610);color:#fff;padding:36px 0;margin-top:30px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.footer-grid h5{color:var(--gold);margin-bottom:8px}
+.footer-grid p, .footer-grid a{color:rgba(255,255,255,0.85);text-decoration:none}
+
+/* Responsive */
+@media (max-width:980px){
+  .modal-card{grid-template-columns:1fr}
+  .search.expanded{width:92%}
+  .ia-panel{right:12px;left:12px;width:auto}
+  main{padding-top:96px}
+  nav.primary{display:flex;gap:6px;overflow:auto;padding-bottom:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     HEADER: LOGO - BUSCADOR - NAV - CARRITO
+     ===================================================== -->
+<header id="siteHeader">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="brand" id="brandBtn" title="Ir a inicio" role="button">
+        <img id="siteIcon" src="icono.JPG" alt="Icono Villa Bonita" onerror="this.onerror=null; this.src=navSvgDataUri;">
+        <div>
+          <h1>Villa Bonita</h1>
+          <small>Refugio · Naturaleza · Lujo</small>
+        </div>
+      </div>
+
+      <!-- Buscador -->
+      <div id="searchBox" class="search" title="Buscar (Enter)">
+        <div class="icon">🔍</div>
+        <input id="searchInput" placeholder="Buscar: suite, spa, gift card..." aria-label="Buscar">
+        <div id="suggestions" class="suggestions" aria-hidden="true">
+          <div class="suggest-card">
+            <div class="s-grid">
+              <div class="s-list" id="sList"></div>
+              <div class="s-preview" id="sPreview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <nav class="primary" aria-label="Principal">
+        <a class="nav-link active" href="#" data-target="inicio">Inicio</a>
+        <a class="nav-link" href="#" data-target="habitaciones">Habitaciones</a>
+        <a class="nav-link" href="#" data-target="servicios">Servicios</a>
+        <a class="nav-link" href="#" data-target="reservaciones">Reservaciones</a>
+        <a class="nav-link" href="#" data-target="tienda">Tienda</a>
+        <a class="nav-link" href="#" data-target="contacto">Contacto</a>
+        <a class="nav-link" href="#" data-target="documentos">Documentos</a>
+      </nav>
+
+      <div class="cart-wrap" aria-live="polite">
+        <button id="cartBtn" class="cart-btn" title="Ver carrito">🛒</button>
+        <div id="cartCount" class="cart-count" style="display:none">0</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =====================================================
+     MAIN (SPA)
+     ===================================================== -->
+<main class="container" id="main" role="main">
+  <!-- Inicio -->
+  <section id="inicio" class="section page" aria-labelledby="inicioTitle">
+    <div class="hero-banner" aria-hidden="false">
+      <img id="bannerImg" src="https://images.unsplash.com/photo-1505691723518-36a9c4019b8e?auto=format&fit=crop&w=1950&q=80" alt="Lobby elegante" onerror="this.onerror=null;this.src=heroFallback;">
+      <div class="hero-overlay">
+        <div class="hero-card">
+          <h2>Villa <span style="color:var(--gold)">Bonita</span></h2>
+          <p>Un refugio pensado para reconectar con la naturaleza sin renunciar al lujo. Experiencias diseñadas para descanso, gastronomía y aventura local.</p>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" data-target="reservaciones">Reservar ahora</button>
+            <button class="btn btn-ghost" data-target="habitaciones">Ver habitaciones</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="card" style="padding:18px">
+        <h3>Nuestra historia</h3>
+        <p>Villa Bonita nace del sueño de fusionar hospitalidad y respeto por el entorno. Cada detalle está pensado para crear una atmósfera cálida y elegante.</p>
+        <ul style="margin-top:10px;color:var(--muted)">
+          <li><strong>Hospitalidad:</strong> Atención cercana y personalizada.</li>
+          <li><strong>Sostenibilidad:</strong> Prácticas eco-amigables.</li>
+          <li><strong>Calidad:</strong> Productos y servicios premium.</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Visión & Misión</h3>
+        <p><strong>Visión:</strong> Ser referente regional en experiencias sostenibles.</p>
+        <p><strong>Misión:</strong> Crear recuerdos imborrables mediante atención humana y diseño.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:22px">
+      <h3 class="section-title">Destacados</h3>
+      <div class="cards" id="destacadosGrid"></div>
+    </div>
+  </section>
+
+  <!-- Habitaciones -->
+  <section id="habitaciones" class="section page" style="display:none">
+    <div class="hero-banner">
+      <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1950&q=80" alt="Habitaciones" onerror="this.onerror=null;this.src=heroFallback;">
+      <div class="hero-overlay">
+        <div class="hero-card">
+          <h2>Habitaciones</h2>
+          <p>Suites, cabañas y habitaciones Deluxe pensadas para diferentes viajeros.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3 class="section-title">Tipos de habitación</h3>
+      <div class="cards" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="section page" style="display:none">
+    <div class="hero-banner">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1950&q=80" alt="Servicios" onerror="this.onerror=null;this.src=heroFallback;">
+      <div class="hero-overlay">
+        <div class="hero-card">
+          <h2>Servicios</h2>
+          <p>Spa, restaurante, piscina y experiencias locales. Cada servicio tiene ficha técnica y precios.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3 class="section-title">Nuestros servicios</h3>
+      <div class="cards" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reservaciones -->
+  <section id="reservaciones" class="section page" style="display:none">
+    <div class="hero-banner">
+      <img src="https://images.unsplash.com/photo-1505691723518-36a9c4019b8e?auto=format&fit=crop&w=1950&q=80" alt="Reservaciones" onerror="this.onerror=null;this.src=heroFallback;">
+      <div class="hero-overlay">
+        <div class="hero-card">
+          <h2>Reservaciones</h2>
+          <p>Tu próxima aventura comienza aquí. Selecciona fecha y habitación para continuar al pago (simulado).</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="card">
+      <form id="reservForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px">
+        <div><label>Nombre</label><input id="res_name" class="input" placeholder="Ej. Ana López"></div>
+        <div><label>Email</label><input id="res_email" class="input" placeholder="correo@dominio.com"></div>
+        <div><label>Fecha llegada</label><input id="res_checkin" type="date" class="input"></div>
+        <div><label>Tipo de habitación</label>
+          <select id="res_type" class="input"></select>
+        </div>
+        <div style="grid-column:1 / -1;display:flex;gap:10px;align-items:center">
+          <button id="res_submit" type="button" class="btn btn-primary">Reservar y pagar</button>
+          <button id="res_clear" type="reset" class="btn btn-ghost">Limpiar</button>
+          <div style="color:var(--muted)">Pago simulado — los datos se solicitan de forma segura en el modal.</div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tienda -->
+  <section id="tienda" class="section page" style="display:none">
+    <div class="hero-banner">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1950&q=80" alt="Tienda" onerror="this.onerror=null;this.src=heroFallback;">
+      <div class="hero-overlay">
+        <div class="hero-card">
+          <h2>Tienda & Paquetes</h2>
+          <p>Regalos, kits y paquetes exclusivos. Fichas detalladas con especificaciones y reseñas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3 class="section-title">Productos</h3>
+      <div class="cards" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contacto (solo texto y formulario) -->
+  <section id="contacto" class="section page" style="display:none">
+    <div style="height:220px;border-radius:14px;overflow:hidden;position:relative;box-shadow:var(--shadow-strong);margin-bottom:18px;background:linear-gradient(180deg,#0f1724,#07101a);color:#fff;display:flex;align-items:center;padding:22px">
+      <div style="max-width:720px">
+        <h2 style="color:var(--gold)">Contacto</h2>
+        <p>Estamos para ayudarte. Escríbenos y recibirás una respuesta en breve.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="card" style="padding:16px">
+        <h4>Dirección</h4>
+        <p>📍 12 Avenida 3-45, Zona 7 de Mixco, Ciudad Guatemala</p>
+        <p>📞 +502 7703-9028</p>
+        <p>✉️ info@diamantereal.com</p>
+      </div>
+
+      <div class="card" style="padding:16px">
+        <h4>Enviar mensaje</h4>
+        <input id="contact_name" class="input" placeholder="Nombre">
+        <input id="contact_mail" class="input" placeholder="Correo">
+        <textarea id="contact_msg" class="input" placeholder="Mensaje..." style="min-height:120px"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button id="contact_send" class="btn btn-primary">Enviar</button>
+          <button id="contact_clear" class="btn btn-ghost">Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentos (solo texto legal, más contenido) -->
+  <section id="documentos" class="section page" style="display:none">
+    <h3 class="section-title">Documentos Legales</h3>
+    <div style="display:grid;gap:12px;margin-top:12px">
+      <div class="card" style="padding:18px">
+        <h4 style="display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#fff3c6)">Términos y Condiciones</h4>
+        <div style="margin-top:12px;color:var(--muted);line-height:1.6">
+          <p><strong>1. Aceptación:</strong> Al usar servicios de Villa Bonita acepta los términos.</p>
+          <p><strong>2. Reservas:</strong> Depósito 30%. Cancelaciones >7 días: reembolso. 48h–7d: reembolso parcial.</p>
+          <p><strong>3. Política de cancelación:</strong> Menos de 48h: cargo equivalente a una noche.</p>
+          <p><strong>4. Responsabilidades:</strong> El hotel no responde por objetos de valor no guardados en caja fuerte.</p>
+          <p><strong>5. Aplicación:</strong> Legislación y jurisdicción local aplicable.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <h4 style="display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#fff3c6)">Política de Privacidad</h4>
+        <div style="margin-top:12px;color:var(--muted);line-height:1.6">
+          <p>Recogemos datos para reservas y servicios. Derechos ARCO y contacto para solicitud de eliminación: info@diamantereal.com.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <h4 style="display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#fff3c6)">Política de Cookies</h4>
+        <div style="margin-top:12px;color:var(--muted);line-height:1.6">
+          <ol>
+            <li>Cookies esenciales: necesarias para el funcionamiento del sitio.</li>
+            <li>Cookies de rendimiento: nos permiten mejorar la experiencia.</li>
+            <li>Cookies de marketing: muestran ofertas relevantes.</li>
+            <li>Control de cookies: puedes deshabilitarlas desde tu navegador.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <h4 style="display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#fff3c6)">Salud & Seguridad</h4>
+        <div style="margin-top:12px;color:var(--muted);line-height:1.6">
+          <p>Protocolos de limpieza, recomendación de vacunas y contactos de emergencia. Consulte recepción para más detalles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =====================================================
+     MODALES Y PANELES (Ficha global, Search overlay, Purchase, Info, Cart)
+     ===================================================== -->
+
+<!-- Ficha global (se usa para habitaciones/servicios/productos) -->
+<div id="globalModal" class="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-left">
+      <img id="globalMain" src="" alt="Imagen principal" onerror="this.onerror=null; this.src=placeholderSvg;">
+    </div>
+    <div class="modal-right">
+      <button id="closeModal" style="float:right;background:#fff;border-radius:8px;padding:6px 8px;border:0;cursor:pointer">✕</button>
+      <h3 id="globalTitle">Título</h3>
+      <div id="globalPrice" style="color:var(--gold);font-weight:900;margin-top:8px"></div>
+      <div id="globalDesc" style="color:var(--muted);margin-top:12px"></div>
+
+      <div class="specs-table" id="globalSpecs"></div>
+
+      <div class="reviews" id="globalReviews"></div>
+
+      <div class="modal-thumbs" id="globalThumbs"></div>
+
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button id="globalReserve" class="btn btn-ghost">Reservar</button>
+        <button id="globalBuy" class="btn btn-primary">Comprar</button>
+        <button id="globalAddCart" class="btn btn-secondary">Añadir al carrito</button>
+        <button id="globalInfo" class="btn btn-ghost">Preguntas / Info</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search overlay (panel completo con lista + preview) -->
+<div id="searchOverlay" class="modal search-overlay" aria-hidden="true">
+  <div class="search-panel" style="max-width:1100px;background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:320px 1fr">
+    <div class="result-list" id="overlayList"></div>
+    <div id="overlayPreview" style="padding:18px;overflow:auto;">
+      <h3>Resultados</h3>
+      <p style="color:var(--muted)">Escribe y presiona Enter. Haz click en un resultado para ver su ficha a la derecha.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase modal (pago simulado) -->
+<div id="purchaseModal" class="purchase-modal" aria-hidden="true">
+  <div class="purchase-card">
+    <h3 id="purchaseTitle">Pagar / Reservar</h3>
+    <p style="color:var(--muted)">Pago simulado — no se realiza cargo real.</p>
+    <input id="payName" class="input" placeholder="Nombre completo">
+    <input id="payEmail" class="input" placeholder="Correo">
+    <input id="payCard" class="input" placeholder="Número de tarjeta (simulado)">
+    <div style="display:flex;gap:8px">
+      <input id="payExp" class="input" placeholder="MM/AA" style="flex:1">
+      <input id="payCVC" class="input" placeholder="CVC" style="width:120px">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="paySubmit" class="btn btn-primary">Pagar (simulado)</button>
+      <button id="payCancel" class="btn btn-ghost">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Info modal (preguntas / success) -->
+<div id="infoModal" class="modal" aria-hidden="true">
+  <div class="modal-card" style="max-width:520px;grid-template-columns:1fr;align-items:stretch">
+    <div style="padding:18px">
+      <button id="closeInfo" style="float:right;background:#fff;border-radius:8px;padding:6px 8px;border:0;cursor:pointer">✕</button>
+      <h3>Preguntas / Solicitar información</h3>
+      <div id="infoFormArea" style="margin-top:10px">
+        <input id="infoEmail" class="input" placeholder="Correo">
+        <select id="infoTopic" class="input">
+          <option>Reservas</option><option>Servicios</option><option>Habitaciones</option><option>Eventos</option>
+        </select>
+        <textarea id="infoMsg" class="input" placeholder="Escribe tu consulta..." style="min-height:120px"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="infoSend" class="btn btn-primary">Enviar</button>
+          <button id="infoCancel" class="btn btn-ghost">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="infoSuccess" style="display:none;margin-top:12px;text-align:center">
+        <div style="font-size:44px;color:#22c55e">✔️</div>
+        <h4>Enviado con éxito</h4>
+        <p style="color:var(--muted)">Recibirás la información en tu correo.</p>
+        <div style="margin-top:10px"><button id="infoCloseOk" class="btn btn-primary">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito panel -->
+<div id="cartModal" class="cart-modal" aria-hidden="true">
+  <h4>Carrito</h4>
+  <div id="cartItems" style="min-height:80px"></div>
+  <div class="cart-total">
+    <strong>Total:</strong>
+    <div id="cartTotal" style="font-weight:900">Q0.00</div>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+    <button id="checkoutBtn" class="btn btn-primary">Pagar</button>
+    <button id="clearCartBtn" class="btn btn-ghost">Vaciar</button>
+  </div>
+</div>
+
+<!-- Mensaje / confirm modal -->
+<div id="vbMsg" class="vb-msg" role="dialog" aria-modal="true" aria-hidden="true">
+  <h3 id="vbMsgTitle">Título</h3>
+  <p id="vbMsgBody">Mensaje</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+    <button id="vbMsgCancel" class="btn btn-ghost">Cancelar</button>
+    <button id="vbMsgOk" class="btn btn-primary">Aceptar</button>
+  </div>
+</div>
+
+<!-- MindMade (IA) -->
+<div id="mindLaunch" class="ia-launch" title="Abrir MindMade" role="button">
+  <img id="mindIcon" src="" alt="MindMade icon" onerror="this.onerror=null; this.src=navSvgDataUri;">
+  <div style="font-weight:800">MindMade</div>
+</div>
+
+<div id="mindPanel" class="ia-panel" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <strong>MindMade</strong><br><small style="color:rgba(255,255,255,0.75)">Hola — ¿en qué puedo ayudarte?</small>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="newChatBtn" class="btn btn-ghost" title="Crear nuevo chat">Nuevo chat</button>
+      <button id="clearChatBtn" class="btn btn-ghost" title="Borrar historial">Borrar chat</button>
+      <button id="exportChatBtn" class="btn btn-ghost" title="Exportar chat">Exportar</button>
+      <button id="mindCloseBtn" style="background:transparent;border:0;color:#fff;cursor:pointer">✕</button>
+    </div>
+  </div>
+
+  <div id="chatArea" class="chat-area" style="margin-top:10px"></div>
+
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <input id="mindInput" class="input" placeholder="Ej: reservar suite terraza" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff">
+    <button id="mindSendBtn" class="btn btn-primary">Enviar</button>
+  </div>
+
+  <div class="quick-replies" id="mindQuick" style="margin-top:8px"></div>
+</div>
+
+<!-- =====================================================
+     FOOTER (con íconos SVG para redes sociales)
+     ===================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>Villa Bonita</h5>
+        <p>Proyecto desarrollado por Jonathan Omar Soto Chavez - Grado C5 | Colegio Lehnsen</p>
+        <p style="color:var(--muted);font-size:.95rem">Refugio que combina lujo y naturaleza. Experiencias, gastronomía y bienestar.</p>
+      </div>
+
+      <div>
+        <h5>Mapa del sitio</h5>
+        <p><a class="footer-link" href="#" data-target="habitaciones">Habitaciones</a></p>
+        <p><a class="footer-link" href="#" data-target="servicios">Servicios</a></p>
+        <p><a class="footer-link" href="#" data-target="reservaciones">Reservaciones</a></p>
+        <p><a class="footer-link" href="#" data-target="tienda">Tienda</a></p>
+        <p><a class="footer-link" href="#" data-target="contacto">Contacto</a></p>
+      </div>
+
+      <div>
+        <h5>Contacto</h5>
+        <p>📍 12 Avenida 3-45, Zona 7 de Mixco</p>
+        <p>📞 +502 7703-9028</p>
+        <p>✉️ info@diamantereal.com</p>
+      </div>
+
+      <div>
+        <h5>Redes</h5>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" fill="#E1306C"/><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" fill="#fff"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          </a>
+          <!-- Twitter -->
+          <a href="https://twitter.com" target="_blank" title="Twitter" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1DA1F2"/><path d="M7 9.5c1.2.8 2.6 1.2 4 1.3 1.3 0 2.6-.3 3.7-.9-.3 1.1-1.1 2-2 2.5-1 .6-2.1.9-3.2 1-.4 0-.8.1-1.2.1-1.7 0-3.2-.6-4.3-1.6 1 .1 2 .1 2.9-.2-1.1-.2-2-1-2.4-2.1z" fill="#fff"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="https://facebook.com" target="_blank" title="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2"/><path d="M15 8h-1.5c-.8 0-1 .4-1 1V9.8h2.5L15 12h-2.5V20h-2.2v-8H8V9h2.3V7.3c0-2.2 1.3-3.3 3.2-3.3.9 0 1.7.1 1.9.1V8z" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap">
+      <div style="color:rgba(255,255,255,0.8)">© Villa Bonita — Todos los derechos reservados</div>
+      <div style="color:rgba(255,255,255,0.8);font-size:.95rem">Proyecto desarrollado por Jonathan Omar Soto Chavez - Grado C5 | Colegio Lehnsen</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================
+     SCRIPTS: lógica, búsqueda, IA, carrito, validaciones
+     - Comentarios claros en español (estilo humano)
+     ===================================================== -->
+<script>
+/* =====================================================
+   FALLBACKS y utilidades
+   ===================================================== */
+const navSvgDataUri = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FFF3C6"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs><rect rx="18" width="120" height="120" fill="url(#g)"/><text x="50%" y="56%" text-anchor="middle" font-family="Playfair Display, serif" font-size="48" fill="#07101a" font-weight="700">VB</text></svg>`
+);
+const placeholderSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700"><rect width="100%" height="100%" fill="#f3f4f6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#9ca3af" font-family="Arial" font-size="20">Imagen no disponible</text></svg>');
+const heroFallback = 'https://picsum.photos/1600/900?blur=2';
+
+/* Escape simple para inyectar texto seguro */
+function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+/* ================================================
+   DATA: objetos (habitaciones, servicios, productos)
+   - Ampliado con campos tipo "Amazon": brand, sku, dimensions, material, stock, rating, reviews
+   ================================================ */
+const DATA = {
+  /* Habitaciones (rooms) */
+  'suite-terraza':{
+    type:'room', title:'Suite Terraza', price:'Q1,350 / noche',
+    brand:'Villa Bonita Collection', sku:'VB-ROOM-001',
+    images:['https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=80','https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80'],
+    desc:'Terraza privada con jacuzzi, vista panorámica y servicio VIP opcional. Ideal para parejas que buscan privacidad y lujo.',
+    specs:{Cama:'King Size','Jacuzzi':'Privado','Tamaño':'65 m²','Capacidad':'2 adultos'},
+    rating:4.8, reviews:[
+      {name:'María G.', date:'15/07/2025', stars:5, text:'Vista espectacular, servicio impecable.'},
+      {name:'Carlos M.', date:'02/07/2025', stars:4, text:'Muy romántico, el jacuzzi era perfecto.'}
+    ],
+    stock:5
+  },
+  'suite-jardin':{
+    type:'room', title:'Suite Jardín', price:'Q1,250 / noche', brand:'Villa Bonita Collection', sku:'VB-ROOM-002',
+    images:['https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2000&q=80'],
+    desc:'Balcón con vista al jardín botánico privado y amenities de alta gama.',
+    specs:{Cama:'King','Tamaño':'48 m²','Servicio':'Minibar incluido'}, rating:4.6, reviews:[], stock:4
+  },
+  'habitacion-deluxe':{
+    type:'room', title:'Habitación Deluxe', price:'Q850 / noche', brand:'VB Essentials', sku:'VB-ROOM-003',
+    images:['https://images.unsplash.com/photo-1582719478250-7ccf3fb0f2ce?auto=format&fit=crop&w=2000&q=80'],
+    desc:'Habitación moderna, perfecta para estancias cortas con todas las comodidades.',
+    specs:{Cama:'Queen','Tamaño':'28 m²','Vista':'Patio interno'}, rating:4.2, reviews:[], stock:8
+  },
+  'cabaña-eco':{
+    type:'room', title:'Cabaña Eco', price:'Q1,100 / noche', brand:'Eco Line', sku:'VB-ROOM-004',
+    images:['https://images.unsplash.com/photo-1501117716987-c8e94f1c64a7?auto=format&fit=crop&w=2000&q=80'],
+    desc:'Cabaña sostenible, inmersa en bosque — desconexión total con comodidades básicas modernas.',
+    specs:{Material:'Madera certificada','Capacidad':'2-4 personas'}, rating:4.7, reviews:[], stock:3
+  },
+
+  /* Servicios */
+  'serv-spa':{ type:'service', title:'Spa & Masajes', price:'Q85 - Q320', brand:'VB Wellness', sku:'VB-SERV-001',
+    images:['https://images.unsplash.com/photo-1556228720-99e2f8c5bd41?auto=format&fit=crop&w=2000&q=80'],
+    desc:'Tratamientos orgánicos, masajes y circuitos húmedos en cabinas privadas.',
+    specs:{Servicios:'Masajes, faciales, rituales','Duración':'30-120 min'}, rating:4.9, reviews:[{name:'Ana P.',date:'10/06/2025',stars:5,text:'El masaje fue sublime.'}], stock:20 },
+
+  'serv-restaurante':{ type:'service', title:'Restaurante "Sabores de Antigua"', price:'Q120 - Q350', brand:'VB Dining', sku:'VB-SERV-002',
+    images:['https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80'],
+    desc:'Cocina de autor con ingredientes locales y menús de temporada.',
+    specs:{Horario:'07:00 - 22:00','Reservas':'Recomendadas'}, rating:4.8, reviews:[], stock:999 },
+
+  'serv-piscina':{ type:'service', title:'Piscina Climatizada', price:'Q25', brand:'VB Leisure', sku:'VB-SERV-003',
+    images:['https://images.unsplash.com/photo-1509629844642-d9c8f3e28bde?auto=format&fit=crop&w=1600&q=80'],
+    desc:'Piscina con control de temperatura, zona lounge y pool bar.',
+    specs:{Acceso:'Diario','Toallas':'Incluidas'}, rating:4.5, reviews:[], stock:999 },
+
+  /* Productos (tienda) - ampliados con specs "Amazon style" */
+  'prod-gift':{ type:'product', title:'Gift Card — Experiencia Villa', price:'Q500', brand:'VB Gifts', sku:'VB-GIFT-01',
+    images:['https://images.unsplash.com/photo-1541201988-22b2f0c0b2b8?auto=format&fit=crop&w=1200&q=80'],
+    desc:'Gift card digital redimible por hospedaje o servicios. Válida 12 meses.',
+    specs:{Validez:'12 meses','Formato':'Digital'}, rating:4.9, reviews:[{name:'Luis R.',date:'20/05/2025',stars:5,text:'Regalo perfecto.'}], stock:50 },
+
+  'prod-spa-kit':{ type:'product', title:'Kit Spa Orgánico', price:'Q240', brand:'VB Wellness', sku:'VB-PROD-01',
+    images:['https://images.unsplash.com/photo-1526318472351-c75fcf07057f?auto=format&fit=crop&w=1200&q=80'],
+    desc:'Aceite 100ml, sales 500g y vela aromática. Empaque eco-amigable.',
+    specs:{Contenido:'Aceite 100ml, Sales 500g, Vela','Material':'Orgánico'}, rating:4.7, reviews:[], stock:24 },
+
+  'prod-gorra':{ type:'product', title:'Gorra Villa Bonita', price:'Q80', brand:'VB Merch', sku:'VB-PROD-02',
+    images:['https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'],
+    desc:'100% algodón premium, bordado exclusivo del hotel.',
+    specs:{Material:'Algodón 100%','Tallas':'Única Ajustable'}, rating:4.4, reviews:[], stock:120 },
+
+  'prod-mochila':{ type:'product', title:'Mochila de Viaje', price:'Q190', brand:'VB Gear', sku:'VB-PROD-03',
+    images:['https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'],
+    desc:'Mochila resistente con compartimento para laptop y diseño exclusivo.',
+    specs:{Laptop:'15 pulgadas','Material':'Poliéster resistente'}, rating:4.6, reviews:[], stock:40 },
+
+  'prod-gastro':{ type:'product', title:'Experiencia Gastronómica (2p)', price:'Q260', brand:'VB Dining', sku:'VB-PROD-04',
+    images:['https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80'],
+    desc:'Menú degustación 5 tiempos para dos personas, maridaje opcional.',
+    specs:{Duracion:'2.5 h','Incluye':'5 tiempos + maridaje opcional'}, rating:4.9, reviews:[], stock:30 },
+
+  'prod-aceite':{ type:'product', title:'Aceite Esencial 30ml', price:'Q95', brand:'VB Wellness', sku:'VB-PROD-05',
+    images:['https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=800&q=80'],
+    desc:'Mezcla relajante para masajes.', specs:{Contenido:'30 ml'}, rating:4.5, reviews:[], stock:60 },
+
+  'prod-vela':{ type:'product', title:'Vela Aromática', price:'Q65', brand:'VB Home', sku:'VB-PROD-06',
+    images:['https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80'],
+    desc:'Vela de soja con aroma a madera y cítricos.', specs:{Combustion:'~40h'}, rating:4.6, reviews:[], stock:80 },
+
+  'prod-kit-cafe':{ type:'product', title:'Kit Café Regional', price:'Q150', brand:'VB Gourmet', sku:'VB-PROD-07',
+    images:['https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=800&q=80'],
+    desc:'Selección de cafés locales tostados.', specs:{Contenido:'3x250 g'}, rating:4.8, reviews:[], stock:20 },
+
+  'prod-mantel':{ type:'product', title:'Mantel Artesanal', price:'Q210', brand:'VB Home', sku:'VB-PROD-08',
+    images:['https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80'],
+    desc:'Mantel hecho a mano con fibras naturales.', specs:{Material:'Lino y algodón'}, rating:4.7, reviews:[], stock:10 }
+};
+
+/* ================================================
+   Helper: setImageWithFallbacks (evita cuadros en blanco)
+   ================================================ */
+function setImageWithFallbacks(imgEl, sources, idx=0){
+  if(!imgEl) return;
+  const arr = Array.isArray(sources) ? sources : [sources];
+  if(arr.length === 0){ imgEl.src = placeholderSvg; return; }
+  imgEl.onerror = function(){
+    imgEl.onerror = null;
+    const next = idx + 1;
+    if(next < arr.length){ imgEl.src = arr[next]; setImageWithFallbacks(imgEl, arr, next); }
+    else imgEl.src = placeholderSvg;
+  };
+  imgEl.src = arr[idx];
+}
+
+/* =================================================
+   RENDER: tarjetas en grids (destacados, rooms, services, shop)
+   - Tarjetas consistentes, cortas y elegantes.
+   ================================================= */
+function cardHTML(key){
+  const d = DATA[key];
+  const img = (d.images && d.images[0]) ? d.images[0] : placeholderSvg;
+  const price = d.price ? `<div class="price-badge">${d.price}</div>` : '';
+  const desc = d.desc ? escapeHtml(d.desc).slice(0,140) + (d.desc.length>140?'...':'') : '';
+  return `
+    <article class="card" data-key="${key}" role="button" aria-pressed="false">
+      <div class="media">
+        ${price}
+        <img src="${img}" alt="${escapeHtml(d.title)}" onerror="this.src='${placeholderSvg}'">
+      </div>
+      <div class="info">
+        <h4>${escapeHtml(d.title)}</h4>
+        <p class="text-muted" style="color:var(--muted)">${desc}</p>
+      </div>
+    </article>`;
+}
+
+function renderAllGrids(){
+  const keys = Object.keys(DATA);
+  document.getElementById('destacadosGrid').innerHTML = keys.slice(0,6).map(k => cardHTML(k)).join('');
+  document.getElementById('roomsGrid').innerHTML = Object.keys(DATA).filter(k => DATA[k].type === 'room').map(k => cardHTML(k)).join('');
+  document.getElementById('servicesGrid').innerHTML = Object.keys(DATA).filter(k => DATA[k].type === 'service').map(k => cardHTML(k)).join('');
+  document.getElementById('shopGrid').innerHTML = Object.keys(DATA).filter(k => DATA[k].type === 'product').map(k => cardHTML(k)).join('');
+  const sel = document.getElementById('res_type'); if(sel) sel.innerHTML = Object.keys(DATA).filter(k => DATA[k].type === 'room').map(k => `<option value="${k}">${DATA[k].title}</option>`).join('');
+}
+
+/* =================================================
+   SPA NAVIGATION: mostrar/ocultar secciones sin reload
+   ================================================= */
+function initNavigation(){
+  document.querySelectorAll('[data-target]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); showSection(el.dataset.target); });
+  });
+  document.querySelectorAll('.footer-link').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showSection(a.dataset.target); }));
+  showSection('inicio');
+  window.addEventListener('scroll', () => { document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 20); });
+}
+function showSection(id){
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  const el = document.getElementById(id);
+  if(el){ el.style.display = 'block'; el.style.opacity = 0; setTimeout(()=> el.style.opacity = 1, 30); }
+  document.querySelectorAll('nav.primary .nav-link').forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  window.scrollTo({top:110, behavior:'smooth'});
+}
+
+/* =================================================
+   CARDS click => abrir ficha global con datos completos
+   ================================================= */
+function initCards(){
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.card[data-key]');
+    if(c){ openGlobalModal(c.dataset.key); }
+  });
+}
+
+/* =================================================
+   MODAL FICHA: carga datos, specs, reviews, thumbs
+   - Imagen principal en modal usa object-fit: contain (no cortar)
+   ================================================= */
+function openGlobalModal(key){
+  const item = DATA[key];
+  if(!item) return console.warn('Item no encontrado', key);
+
+  const modal = document.getElementById('globalModal');
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+
+  document.getElementById('globalTitle').textContent = item.title || '';
+  document.getElementById('globalPrice').textContent = item.price || '';
+  document.getElementById('globalDesc').textContent = item.desc || '';
+
+  // specs (Amazon-style)
+  const specsEl = document.getElementById('globalSpecs'); specsEl.innerHTML = '';
+  const dl = document.createElement('dl');
+  dl.style.gridTemplateColumns = '140px 1fr';
+  dl.style.display = 'grid';
+  dl.style.gap = '6px';
+  const addSpec = (k,v) => { const dt = document.createElement('dt'); dt.textContent = k; dt.style.fontWeight='700'; const dd = document.createElement('dd'); dd.textContent = v; specsEl.appendChild(dt); specsEl.appendChild(dd); };
+  if(item.brand) addSpec('Marca', item.brand);
+  if(item.sku) addSpec('SKU', item.sku);
+  if(item.specs){
+    Object.entries(item.specs).forEach(([k,v]) => addSpec(k, v));
+  }
+  if(item.stock !== undefined) addSpec('Stock', item.stock);
+  // rating summary
+  if(item.rating) addSpec('Calificación', item.rating + ' ★');
+  // attach as a simple table
+  const specCont = document.createElement('div'); specCont.className='specs-table';
+  specCont.innerHTML = '';
+  // we will build a simple table-like view
+  const specDl = document.createElement('dl'); specDl.style.gridTemplateColumns='140px 1fr'; specDl.style.display='grid'; specDl.style.gap='6px';
+  if(item.brand){ const dt=document.createElement('dt'); dt.textContent='Marca'; dt.style.fontWeight='700'; const dd=document.createElement('dd'); dd.textContent=item.brand; specDl.appendChild(dt); specDl.appendChild(dd);}
+  if(item.sku){ const dt=document.createElement('dt'); dt.textContent='SKU'; dt.style.fontWeight='700'; const dd=document.createElement('dd'); dd.textContent=item.sku; specDl.appendChild(dt); specDl.appendChild(dd); }
+  if(item.specs) { Object.entries(item.specs).forEach(([k,v]) => { const dt=document.createElement('dt'); dt.textContent=k; dt.style.fontWeight='700'; const dd=document.createElement('dd'); dd.textContent=v; specDl.appendChild(dt); specDl.appendChild(dd); }); }
+  if(item.stock !== undefined){ const dt=document.createElement('dt'); dt.textContent='Stock'; dt.style.fontWeight='700'; const dd=document.createElement('dd'); dd.textContent=item.stock; specDl.appendChild(dt); specDl.appendChild(dd); }
+  if(item.rating){ const dt=document.createElement('dt'); dt.textContent='Calificación'; dt.style.fontWeight='700'; const dd=document.createElement('dd'); dd.innerHTML = `<span class="stars">${item.rating} ★</span>`; specDl.appendChild(dt); specDl.appendChild(dd); }
+  specsEl.appendChild(specDl);
+
+  // reviews
+  const revCont = document.getElementById('globalReviews'); revCont.innerHTML = '';
+  if(item.reviews && item.reviews.length){
+    const title = document.createElement('h4'); title.textContent = 'Reseñas';
+    revCont.appendChild(title);
+    item.reviews.forEach(r => {
+      const block = document.createElement('div'); block.style.borderTop='1px solid #f2f2f2'; block.style.paddingTop='8px'; block.style.marginTop='8px';
+      block.innerHTML = `<strong>${escapeHtml(r.name)}</strong> <small style="color:var(--muted)"> — ${escapeHtml(r.date)} — ${'★'.repeat(r.stars)}</small><div style="color:var(--muted);margin-top:6px">${escapeHtml(r.text)}</div>`;
+      revCont.appendChild(block);
+    });
+  }
+
+  // main image and thumbs
+  const mainImg = document.getElementById('globalMain');
+  setImageWithFallbacks(mainImg, item.images || [placeholderSvg]);
+
+  const thumbs = document.getElementById('globalThumbs'); thumbs.innerHTML = '';
+  (item.images || []).forEach(src => {
+    const div = document.createElement('div'); div.className = 'modal-thumb';
+    const im = document.createElement('img'); im.src = src; im.alt = item.title; im.style.width='100%'; im.style.height='100%'; im.style.objectFit='cover';
+    im.onerror = ()=> im.src = placeholderSvg;
+    div.appendChild(im);
+    div.addEventListener('click', ()=> setImageWithFallbacks(mainImg, [src]));
+    thumbs.appendChild(div);
+  });
+
+  modal.dataset.openKey = key;
+}
+
+/* Cerrar modal global (X, clic afuera o ESC) */
+document.getElementById('closeModal').addEventListener('click', closeGlobalModal);
+function closeGlobalModal(){ const m=document.getElementById('globalModal'); m.classList.remove('open'); document.body.style.overflow=''; m.dataset.openKey=''; }
+document.getElementById('globalModal').addEventListener('click', (e)=> { if(e.target === e.currentTarget) closeGlobalModal(); });
+
+/* =================================================
+   ACCIONES desde ficha: reservar/comprar/añadir al carrito
+   - agregar animación al añadir al carrito
+   ================================================= */
+function animateToCart(imgEl){
+  if(!imgEl) return;
+  const cartBtn = document.getElementById('cartBtn');
+  const rect = cartBtn.getBoundingClientRect();
+  const rectImg = imgEl.getBoundingClientRect();
+  const clone = imgEl.cloneNode(true);
+  clone.style.position = 'fixed';
+  clone.style.left = rectImg.left + 'px';
+  clone.style.top = rectImg.top + 'px';
+  clone.style.width = rectImg.width + 'px';
+  clone.style.height = rectImg.height + 'px';
+  clone.style.transition = 'transform 700ms cubic-bezier(.2,.9,.2,1), opacity 700ms';
+  clone.style.zIndex = 99999; clone.style.borderRadius='8px';
+  document.body.appendChild(clone);
+  const dx = rect.left + rect.width/2 - (rectImg.left + rectImg.width/2);
+  const dy = rect.top + rect.height/2 - (rectImg.top + rectImg.height/2);
+  requestAnimationFrame(()=> { clone.style.transform = `translate(${dx}px, ${dy}px) scale(.18) rotate(6deg)`; clone.style.opacity = '0.6'; });
+  setTimeout(()=> clone.remove(), 900);
+}
+
+/* Simple carrito (sessionStorage) */
+const CART_KEY = 'vb_cart_v1';
+function getCart(){ return JSON.parse(sessionStorage.getItem(CART_KEY) || '[]'); }
+function saveCart(c){ sessionStorage.setItem(CART_KEY, JSON.stringify(c)); }
+function addToCart(key, qty=1){
+  const cart = getCart(); const idx = cart.findIndex(i => i.key === key);
+  if(idx >= 0) cart[idx].qty += qty; else cart.push({key, qty});
+  saveCart(cart); updateCartUI();
+}
+function updateCartUI(){
+  const cart = getCart();
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const cntEl = document.getElementById('cartCount');
+  if(count>0){ cntEl.style.display='block'; cntEl.textContent = count; } else cntEl.style.display='none';
+  renderCartItems();
+}
+function renderCartItems(){
+  const cart = getCart();
+  const container = document.getElementById('cartItems');
+  container.innerHTML = cart.length ? cart.map(ci => {
+    const d = DATA[ci.key]; const img = (d.images && d.images[0])||placeholderSvg;
+    return `<div class="cart-item" data-key="${ci.key}"><img src="${img}" onerror="this.src='${placeholderSvg}'"><div style="flex:1"><strong>${escapeHtml(d.title)}</strong><div style="color:var(--muted)">${d.price} · Cant: ${ci.qty}</div></div><div><button class="btn btn-ghost remove-cart" data-key="${ci.key}">Quitar</button></div></div>`;
+  }).join('') : '<div style="padding:12px;color:var(--muted)">Carrito vacío</div>';
+  const total = cart.reduce((s,i)=> {
+    const priceStr = DATA[i.key].price || 'Q0';
+    const numeric = parseFloat(priceStr.replace(/[^\d.-]/g,''))||0;
+    return s + numeric * i.qty;
+  },0);
+  document.getElementById('cartTotal').textContent = total ? `Q${total.toFixed(2)}` : 'Q0.00';
+}
+
+/* Eventos carrito */
+document.getElementById('cartBtn').addEventListener('click', ()=> {
+  const modal = document.getElementById('cartModal'); modal.classList.toggle('open');
+  modal.setAttribute('aria-hidden', !modal.classList.contains('open'));
+  renderCartItems();
+});
+document.getElementById('clearCartBtn').addEventListener('click', ()=> {
+  showConfirm('Vaciar carrito', '¿Deseas vaciar el carrito?').then(ok => { if(ok){ saveCart([]); updateCartUI(); showMessage('Carrito vaciado', 'El carrito ha sido limpiado.'); } });
+});
+document.getElementById('cartItems').addEventListener('click', (e)=> {
+  const rem = e.target.closest('.remove-cart'); if(rem){ const key = rem.dataset.key; let cart = getCart(); cart = cart.filter(i=>i.key !== key); saveCart(cart); updateCartUI(); renderCartItems(); showMessage('Producto removido', 'El producto fue removido del carrito.'); }
+});
+document.getElementById('checkoutBtn').addEventListener('click', ()=> {
+  const cart = getCart(); if(cart.length===0){ showMessage('Carrito vacío','No hay productos en el carrito.'); return; }
+  // abrimos modal de pago pero permitimos cerrar fácilmente (cualquiera puede cancelar)
+  openPurchase('Compra: ' + cart.length + ' items');
+});
+
+/* =================================================
+   SEARCH: algoritmo mejorado
+   - indexado simple: título, descripción, specs, sku, brand
+   - scoring: coincidencias en título > desc > specs
+   - clickable results -> abren ficha (modal)
+   ================================================= */
+function initSearch(){
+  const searchBox = document.getElementById('searchBox');
+  const input = document.getElementById('searchInput');
+  const suggestions = document.getElementById('suggestions');
+  const sList = document.getElementById('sList');
+  const sPreview = document.getElementById('sPreview');
+  const overlay = document.getElementById('searchOverlay');
+  const overlayList = document.getElementById('overlayList');
+  const overlayPreview = document.getElementById('overlayPreview');
+
+  let history = JSON.parse(sessionStorage.getItem('vb_history') || '[]');
+
+  // normalize: quitar acentos simples, toLowerCase
+  function norm(q){ return (q||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+
+  // tokeniza y devuelve array de palabras
+  function tokens(q){ return norm(q).split(/\s+/).filter(Boolean); }
+
+  // scoring: cuenta coincidencias en distintos campos y da mayor peso al título
+  function scoreItem(item, qtokens){
+    let score = 0;
+    const hay = ((item.title||'') + ' ' + (item.desc||'') + ' ' + (item.brand||'') + ' ' + (item.sku||'') + ' ' + JSON.stringify(item.specs || {})).toLowerCase();
+    const hayNorm = hay.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    qtokens.forEach(t => {
+      if(hayNorm.includes(' ' + t + ' ')) score += 6;
+      if(item.title && item.title.toLowerCase().includes(t)) score += 10;
+      if(item.desc && item.desc.toLowerCase().includes(t)) score += 4;
+      if(item.sku && item.sku.toLowerCase().includes(t)) score += 8;
+      // partial matches
+      if(item.brand && item.brand.toLowerCase().includes(t)) score += 3;
+      // specs
+      if(item.specs){
+        const s = JSON.stringify(item.specs).toLowerCase();
+        if(s.includes(t)) score += 2;
+      }
+    });
+    // penaliza resultados muy lejanos
+    return score;
+  }
+
+  function search(q){
+    if(!q) return [];
+    const qtokens = tokens(q);
+    const all = Object.keys(DATA).map(k => ({key:k, item:DATA[k], score: scoreItem(DATA[k], qtokens)}));
+    // filtrar score>0 y ordenar por score descendente
+    return all.filter(a => a.score > 0).sort((a,b)=>b.score - a.score);
+  }
+
+  function renderSuggest(q){
+    const rows = q ? search(q) : history.map(h => ({key:null,item:{title:h,desc:'Historial'}}));
+    sList.innerHTML = rows.length ? rows.slice(0,8).map(r => {
+      if(r.key){
+        const img = (r.item.images && r.item.images[0]) || placeholderSvg;
+        return `<div class="s-item" data-key="${r.key}"><div class="s-thumb"><img src="${img}" onerror="this.src='${placeholderSvg}'"></div><div><strong>${r.item.title}</strong><div style="color:var(--muted);font-size:.9rem">${r.item.type} · ${r.item.price || ''}</div></div></div>`;
+      } else return `<div class="s-item" data-q="${r.item.title}" style="padding:10px">${r.item.title}</div>`;
+    }).join('') : '<div style="padding:12px;color:var(--muted)">Sin coincidencias</div>';
+
+    // preview del primer (si existe)
+    if(q && rows[0] && rows[0].key){
+      const it = DATA[rows[0].key];
+      const timg = (it.images && it.images[0]) || placeholderSvg;
+      sPreview.innerHTML = `<div style="display:flex;gap:12px"><div style="width:240px;height:160px;border-radius:8px;overflow:hidden"><img src="${timg}" onerror="this.src='${placeholderSvg}'" style="width:100%;height:100%;object-fit:cover"></div><div><h4 style="margin:0">${it.title}</h4><div style="color:var(--muted);margin-top:8px">${it.desc.slice(0,240)}</div><div style="margin-top:10px"><button class="btn btn-primary" data-open="${rows[0].key}">Abrir ficha</button></div></div></div>`;
+    } else sPreview.innerHTML = '<div style="padding:12px;color:var(--muted)">Consejo: escribe "suite", "spa" o "gift" y presiona Enter.</div>';
+    suggestions.classList.add('open'); suggestions.setAttribute('aria-hidden','false');
+  }
+
+  // eventos
+  searchBox.addEventListener('click', (e)=> { e.stopPropagation(); searchBox.classList.add('expanded'); input.focus(); renderSuggest(input.value); });
+  input.addEventListener('input', ()=> renderSuggest(input.value));
+  input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+      const q = input.value.trim(); if(!q) return;
+      history.unshift(q); history = Array.from(new Set(history)).slice(0,10); sessionStorage.setItem('vb_history', JSON.stringify(history));
+      const res = search(q);
+      openSearchOverlay(q, res);
+      suggestions.classList.remove('open'); searchBox.classList.remove('expanded');
+    }
+    if(e.key === 'Escape'){ suggestions.classList.remove('open'); searchBox.classList.remove('expanded'); }
+  });
+
+  // click en sugerencias
+  document.addEventListener('click', (e)=>{
+    const item = e.target.closest('.s-item');
+    if(item){
+      if(item.dataset.key){ const key = item.dataset.key; openSearchOverlay(DATA[key].title, [{key, item:DATA[key], score:100}]); }
+      else if(item.dataset.q){ input.value = item.dataset.q; renderSuggest(input.value); }
+      return;
+    }
+    const btn = e.target.closest('button[data-open]');
+    if(btn){ openGlobalModal(btn.dataset.open); return; }
+    // cerrar sugerencias si clic afuera
+    if(!e.target.closest('#searchBox')) { suggestions.classList.remove('open'); searchBox.classList.remove('expanded'); }
+  });
+
+  // open overlay with results (click in list will show preview, click preview open ficha)
+  function openSearchOverlay(query, rows){
+    overlayList.innerHTML = rows.length ? rows.map(r => {
+      const img = (r.item.images && r.item.images[0]) || placeholderSvg;
+      return `<div class="result-item" data-key="${r.key}" style="padding:10px;border-bottom:1px solid #f2f2f2;cursor:pointer"><div style="display:flex;gap:12px;align-items:center"><div style="width:76px;height:56px;border-radius:8px;overflow:hidden"><img src="${img}" onerror="this.src='${placeholderSvg}'" style="width:100%;height:100%;object-fit:cover"></div><div><strong>${r.item.title}</strong><div style="color:var(--muted)">${r.item.type} · ${r.item.price||''}</div><div style="color:var(--muted);font-size:.85rem">Relevancia: ${r.score}</div></div></div></div>`;
+    }).join('') : '<div style="padding:12px;color:var(--muted)">No se encontraron coincidencias</div>';
+    overlayPreview.innerHTML = `<h3>Resultados para "${escapeHtml(query)}"</h3><p style="color:var(--muted)">Haz click en un resultado para ver su ficha a la derecha.</p>`;
+    document.getElementById('searchOverlay').classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+
+  // click sobre un item en overlay -> abrir ficha
+  document.getElementById('overlayList').addEventListener('click', (e)=>{
+    const it = e.target.closest('.result-item'); if(!it) return;
+    const key = it.dataset.key; if(!key) return;
+    openGlobalModal(key);
+  });
+
+  // close overlay by clicking outside
+  document.getElementById('searchOverlay').addEventListener('click', (e)=>{ if(e.target === e.currentTarget){ document.getElementById('searchOverlay').classList.remove('open'); document.body.style.overflow=''; } });
+}
+
+/* =================================================
+   PURCHASE (pago simulado) - ahora robusto:
+   - valida y muestra mensajes, pero siempre permite cancelar/esc/clic afuera
+   ================================================= */
+function openPurchase(title){
+  document.getElementById('purchaseTitle').textContent = title;
+  document.getElementById('purchaseModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('payCancel').addEventListener('click', ()=> { document.getElementById('purchaseModal').classList.remove('open'); document.body.style.overflow=''; });
+document.getElementById('paySubmit').addEventListener('click', ()=> {
+  const name = document.getElementById('payName').value.trim();
+  const email = document.getElementById('payEmail').value.trim();
+  // validación mejorada: muestra mensaje pero deja cerrar con cancelar
+  if(!name || !validateEmail(email)){ showMessage('Error', 'Por favor completa nombre y un correo válido.'); return; }
+  document.getElementById('purchaseModal').classList.remove('open'); document.body.style.overflow='';
+  showMessage('Pago simulado', 'Pago simulado procesado. Confirmación enviada a ' + email);
+});
+
+/* =================================================
+   INFO (preguntas) - reuse modal con success
+   ================================================= */
+function openInfoModal(){ document.getElementById('infoModal').classList.add('open'); document.body.style.overflow='hidden'; }
+document.getElementById('infoSend').addEventListener('click', ()=> {
+  const em = document.getElementById('infoEmail').value.trim();
+  if(!validateEmail(em)){ showMessage('Correo inválido', 'Ingresa un correo válido'); return; }
+  document.getElementById('infoFormArea').style.display='none';
+  document.getElementById('infoSuccess').style.display='block';
+});
+document.getElementById('infoCloseOk').addEventListener('click', ()=> { document.getElementById('infoModal').classList.remove('open'); document.body.style.overflow=''; document.getElementById('infoFormArea').style.display='block'; document.getElementById('infoSuccess').style.display='none'; });
+document.getElementById('infoCancel').addEventListener('click', ()=> { document.getElementById('infoModal').classList.remove('open'); document.body.style.overflow=''; });
+document.getElementById('closeInfo').addEventListener('click', ()=> { document.getElementById('infoModal').classList.remove('open'); document.body.style.overflow=''; });
+
+/* =================================================
+   FORMS: Reservaciones & Contacto
+   - validaciones y mensajes bonitos
+   ================================================= */
+function initForms(){
+  document.getElementById('res_submit').addEventListener('click', ()=> {
+    const name = document.getElementById('res_name').value.trim();
+    const email = document.getElementById('res_email').value.trim();
+    if(!name || !validateEmail(email)){ showMessage('Error', 'Por favor completa nombre y un correo válido.'); return; }
+    const roomKey = document.getElementById('res_type').value;
+    openPurchase('Reserva: ' + (DATA[roomKey] ? DATA[roomKey].title : 'Habitación'));
+  });
+
+  document.getElementById('contact_send').addEventListener('click', ()=> {
+    const name = document.getElementById('contact_name').value.trim();
+    const email = document.getElementById('contact_mail').value.trim();
+    if(!name || !validateEmail(email)){ showMessage('Error','Ingresa nombre y correo válido'); return; }
+    showMessage('Mensaje enviado','Gracias, ' + name + '. Recibirás respuesta en breve.');
+    document.getElementById('contact_name').value=''; document.getElementById('contact_mail').value=''; document.getElementById('contact_msg').value='';
+  });
+
+  document.getElementById('contact_clear').addEventListener('click', ()=> { document.getElementById('contact_name').value=''; document.getElementById('contact_mail').value=''; document.getElementById('contact_msg').value=''; });
+  document.getElementById('res_clear').addEventListener('click', ()=> { document.getElementById('reservForm').reset(); });
+}
+
+/* =================================================
+   MINDMADE: IA local mejorada
+   - token matching, synonyms, acciones (abrir secciones)
+   - typing simulation, historial, nuevos comandos
+   ================================================= */
+function initMindMade(){
+  const launch = document.getElementById('mindLaunch');
+  const panel = document.getElementById('mindPanel');
+  const closeBtn = document.getElementById('mindCloseBtn');
+  const chatArea = document.getElementById('chatArea');
+  const input = document.getElementById('mindInput');
+  const sendBtn = document.getElementById('mindSendBtn');
+  const quickEl = document.getElementById('mindQuick');
+  const newChatBtn = document.getElementById('newChatBtn');
+  const clearChatBtn = document.getElementById('clearChatBtn');
+  const exportChatBtn = document.getElementById('exportChatBtn');
+
+  // KB ampliada con sinónimos y patrones
+  const KB = [
+    { intents:['hola','buenos dias','buen dia','buenas'], reply:'¡Hola! Soy MindMade — asistente de Villa Bonita. Puedo ayudarte con reservas, habitaciones, servicios, tienda o información legal. Ej: "reservar suite terraza" o "mostrar spa".' },
+    { intents:['reservar','reserva','reservaciones','quiero reservar'], reply:'Perfecto. ¿Qué tipo de habitación prefieres? Puedo mostrar las opciones o abrir el formulario de reserva.', action:'open_rooms' },
+    { intents:['suite','terraza','jardin','cabaña','habitacion','deluxe'], reply:'Te muestro las habitaciones disponibles y sus detalles. ¿Quieres ver precios o reservar ahora?', action:'open_rooms' },
+    { intents:['spa','masaje','bienestar','wellness'], reply:'El spa ofrece paquetes de 30 a 120 minutos. Puedo reservar una sesión o mostrar precios.', action:'open_spa' },
+    { intents:['restaurante','menu','gastronomia','comida','sabores'], reply:'Nuestro restaurante "Sabores de Antigua" abre 07:00–22:00. ¿Deseas reservar mesa o ver el menú?', action:'open_rest' },
+    { intents:['gift','gift card','tarjeta regalo','regalo'], reply:'Tenemos gift cards y experiencias para regalar. ¿Quieres que abra la tienda?' , action:'open_shop' },
+    { intents:['politica','terminos','condiciones','privacidad','cookies'], reply:'Puedo mostrar la sección de documentos con políticas y términos.' , action:'open_docs' },
+    { intents:['oferta','descuento','promo','15%'], reply:'Actualmente aplican promociones por estancias largas. Dime fechas o pídeme disponibilidad.' },
+    { intents:['gracias','muchas gracias','ok','perfecto'], reply:'Con gusto. Si necesitas algo más, aquí estoy.' },
+    { intents:['_default_'], reply:'No entendí bien. Prueba: "reservar suite terraza", "mostrar spa", "gift card" o "política de cookies".' }
+  ];
+
+  // quick replies
+  const quick = ['Reservar', 'Mostrar habitaciones', 'Ver spa', 'Gift card', 'Documentos'];
+  quickEl.innerHTML = quick.map(q => `<button class="btn btn-ghost" data-quick="${q}">${q}</button>`).join('');
+  quickEl.querySelectorAll('button[data-quick]').forEach(b => b.addEventListener('click', ()=> { input.value = b.dataset.quick; doSend(); }));
+
+  // historial en session
+  let chatHistory = JSON.parse(sessionStorage.getItem('mindmade_history') || '[]');
+  function reloadChat(){ chatArea.innerHTML = ''; chatHistory.forEach(c => appendBubble(c.text, c.who)); chatArea.scrollTop = chatArea.scrollHeight; }
+  reloadChat();
+
+  function appendBubble(text, who='bot'){
+    const div = document.createElement('div'); div.className = 'chat-bubble ' + (who==='user' ? 'chat-user' : 'chat-bot');
+    div.innerHTML = text;
+    chatArea.appendChild(div); chatArea.scrollTop = chatArea.scrollHeight;
+    chatHistory.push({who,text,ts:Date.now()}); if(chatHistory.length>200) chatHistory.shift();
+    sessionStorage.setItem('mindmade_history', JSON.stringify(chatHistory));
+  }
+
+  function typeResponse(txt){
+    const dots = document.createElement('div'); dots.className='chat-bot'; dots.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+    chatArea.appendChild(dots); chatArea.scrollTop = chatArea.scrollHeight;
+    const delay = Math.min(700 + txt.length*8, 2200);
+    setTimeout(()=> { dots.remove(); appendBubble(txt,'bot'); }, delay);
+  }
+
+  // matching mejorado: búsqueda de tokens y sinónimos
+  const synonyms = { 'habitacion': ['habitaciones','suite','suites','room','rooms'], 'spa':['masaje','masajes','wellness'], 'gift':['regalo','giftcard','tarjeta'] };
+  function matchIntent(q){
+    const low = q.toLowerCase();
+    // expandir con sinónimos
+    for(const k of KB){
+      for(const intent of k.intents){
+        // si la intención es default, la saltamos hasta el final
+        if(intent === '_default_') continue;
+        // token exacto o incluye palabra
+        if(low.includes(intent)) return k;
+        // probar sinónimos
+        for(const [key,arr] of Object.entries(synonyms)){
+          if(arr.includes(intent) && (low.includes(key) || arr.some(s=>low.includes(s)))) return k;
+        }
+      }
+    }
+    return KB.find(x => x.intents.includes('_default_'));
+  }
+
+  function doSend(){
+    const q = input.value.trim(); if(!q) return;
+    appendBubble(escapeHtml(q),'user'); input.value='';
+    const matched = matchIntent(q);
+    // acciones ligeras
+    if(matched && matched.action){
+      if(matched.action === 'open_rooms') setTimeout(()=> showSection('habitaciones'), 600);
+      if(matched.action === 'open_spa') setTimeout(()=> showSection('servicios'), 600);
+      if(matched.action === 'open_rest') setTimeout(()=> showSection('servicios'), 600);
+      if(matched.action === 'open_shop') setTimeout(()=> showSection('tienda'), 600);
+      if(matched.action === 'open_docs') setTimeout(()=> showSection('documentos'), 600);
+    }
+    // responder
+    typeResponse(matched.reply);
+  }
+
+  // eventos del panel IA
+  launch.addEventListener('click', ()=> { panel.classList.toggle('open'); panel.setAttribute('aria-hidden', !panel.classList.contains('open')); if(panel.classList.contains('open')) input.focus(); });
+  closeBtn.addEventListener('click', ()=> { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); });
+
+  sendBtn.addEventListener('click', doSend);
+  input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); doSend(); } });
+
+  newChatBtn.addEventListener('click', ()=> {
+    showConfirm('Nuevo chat','¿Deseas iniciar un nuevo chat? Se borrará la conversación actual.').then(ok => {
+      if(ok){ chatArea.innerHTML=''; chatHistory=[]; sessionStorage.setItem('mindmade_history', JSON.stringify(chatHistory)); appendBubble('Hola — soy MindMade. ¿En qué puedo ayudarte hoy?','bot'); }
+    });
+  });
+
+  clearChatBtn.addEventListener('click', ()=> {
+    showConfirm('Borrar historial','¿Quieres borrar todo el historial de MindMade?').then(ok => {
+      if(ok){ chatArea.innerHTML=''; chatHistory=[]; sessionStorage.removeItem('mindmade_history'); appendBubble('Historial borrado. ¿Necesitas algo más?','bot'); showMessage('Historial borrado','El historial de MindMade fue eliminado.'); }
+    });
+  });
+
+  exportChatBtn.addEventListener('click', ()=> {
+    const data = sessionStorage.getItem('mindmade_history') || '[]';
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'mindmade_chat.json'; a.click(); URL.revokeObjectURL(url);
+    showMessage('Chat exportado','Se inició la descarga del historial.');
+  });
+}
+
+/* =================================================
+   Mensajes y Confirmaciones (UI uniforme)
+   - showMessage: solo OK
+   - showConfirm: devuelve Promise<boolean>
+   ================================================= */
+function showMessage(title, body, okLabel='Aceptar'){
+  const box = document.getElementById('vbMsg');
+  document.getElementById('vbMsgTitle').textContent = title;
+  document.getElementById('vbMsgBody').textContent = body;
+  document.getElementById('vbMsgOk').textContent = okLabel;
+  document.getElementById('vbMsgCancel').style.display = 'none';
+  box.classList.add('open'); box.setAttribute('aria-hidden','false');
+  return new Promise(resolve => {
+    const ok = document.getElementById('vbMsgOk');
+    function done(){ box.classList.remove('open'); box.setAttribute('aria-hidden','true'); ok.removeEventListener('click', done); resolve(true); }
+    ok.addEventListener('click', done);
+  });
+}
+function showConfirm(title, body, okLabel='Sí', cancelLabel='No'){
+  const box = document.getElementById('vbMsg');
+  document.getElementById('vbMsgTitle').textContent = title;
+  document.getElementById('vbMsgBody').textContent = body;
+  document.getElementById('vbMsgOk').textContent = okLabel;
+  document.getElementById('vbMsgCancel').textContent = cancelLabel;
+  document.getElementById('vbMsgCancel').style.display = 'inline-block';
+  box.classList.add('open'); box.setAttribute('aria-hidden','false');
+  return new Promise(resolve => {
+    const ok = document.getElementById('vbMsgOk'), cancel = document.getElementById('vbMsgCancel');
+    function clean(){ box.classList.remove('open'); box.setAttribute('aria-hidden','true'); ok.removeEventListener('click', onOk); cancel.removeEventListener('click', onCancel); }
+    function onOk(){ clean(); resolve(true); }
+    function onCancel(){ clean(); resolve(false); }
+    ok.addEventListener('click', onOk);
+    cancel.addEventListener('click', onCancel);
+  });
+}
+
+/* cerrar vbMsg con ESC */
+document.addEventListener('keydown', (e)=> { if(e.key === 'Escape'){ document.getElementById('vbMsg').classList.remove('open'); document.getElementById('vbMsg').setAttribute('aria-hidden','true'); } });
+
+/* =================================================
+   Delegación: botones dinámicos (ej.: abrir ficha desde preview)
+   ================================================= */
+document.addEventListener('click', (e)=>{
+  const openBtn = e.target.closest('button[data-open]');
+  if(openBtn){ openGlobalModal(openBtn.dataset.open); return; }
+
+  const actionBtn = e.target.closest('button[data-act]');
+  if(actionBtn){
+    const act = actionBtn.dataset.act; const key = actionBtn.dataset.key;
+    if(act === 'open') openGlobalModal(key);
+    if(act === 'reserve') openPurchase('Reserva: ' + DATA[key].title);
+    if(act === 'buy'){ const img = document.querySelector('#overlayPreview img'); if(img) animateToCart(img); addToCart(key); showMessage('Añadido', `${DATA[key].title} añadido al carrito.`); }
+    return;
+  }
+
+  // botón "Añadir al carrito" en ficha
+  const addCartBtn = e.target.closest('#globalAddCart');
+  if(addCartBtn){
+    const key = document.getElementById('globalModal').dataset.openKey;
+    if(key){ const img = document.querySelector('#globalModal .modal-left img'); if(img) animateToCart(img); addToCart(key); showMessage('Añadido', `${DATA[key].title} añadido al carrito.`); }
+    return;
+  }
+
+  // reservar desde ficha
+  const reserveBtn = e.target.closest('#globalReserve');
+  if(reserveBtn){
+    const key = document.getElementById('globalModal').dataset.openKey;
+    if(key){ openPurchase('Reserva: ' + DATA[key].title); }
+    return;
+  }
+
+  // comprar desde ficha (abre modal de pago)
+  const buyBtn = e.target.closest('#globalBuy');
+  if(buyBtn){
+    const key = document.getElementById('globalModal').dataset.openKey;
+    if(key){ // animación opcional
+      const img = document.querySelector('#globalModal .modal-left img'); if(img) animateToCart(img);
+      addToCart(key); openPurchase('Compra: ' + DATA[key].title);
+    }
+    return;
+  }
+
+  // cerrar overlays si cliqueas fuera
+  const overlay = document.getElementById('searchOverlay');
+  if(e.target === overlay) { overlay.classList.remove('open'); document.body.style.overflow=''; }
+
+  // cerrar modal ficha al click fuera (handled earlier)
+});
+
+/* ESC cierra modales globales y overlays */
+document.addEventListener('keydown', (e)=> {
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.modal, .purchase-modal, .search-overlay, .cart-modal, .ia-panel').forEach(el => el.classList.remove('open'));
+    document.body.style.overflow='';
+    document.getElementById('suggestions').classList.remove('open'); document.getElementById('searchBox').classList.remove('expanded');
+  }
+});
+
+/* =================================================
+   Preload images para mejor UX
+   ================================================= */
+function preloadImages(){ Object.values(DATA).forEach(item => (item.images||[]).forEach(u => { const i=new Image(); i.src=u; })); }
+
+/* =================================================
+   Inicialización general cuando DOM listo
+   ================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  // fallback icons
+  const siteIcon = document.getElementById('siteIcon'); if(siteIcon) siteIcon.onerror = function(){ this.onerror=null; this.src=navSvgDataUri; };
+  const mindIcon = document.getElementById('mindIcon'); if(mindIcon) mindIcon.src = navSvgDataUri;
+
+  renderAllGrids();
+  initNavigation();
+  initSearch();
+  initCards();
+  initForms();
+  initMindMade();
+  preloadImages();
+  updateCartUI();
+
+  // cerrar modales al click fuera (delegado)
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', (ev) => { if(ev.target === m){ m.classList.remove('open'); document.body.style.overflow=''; } });
+  });
+
+  // footer links
+  document.querySelectorAll('.footer-link').forEach(a => a.addEventListener('click', (e)=> { e.preventDefault(); showSection(a.dataset.target); }));
+});
+</script>
+</body>
+</html>
